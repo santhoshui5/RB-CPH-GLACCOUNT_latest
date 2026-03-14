@@ -1,0 +1,70 @@
+{
+  "name": "RB-CPH-GLACCOUNT",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4",
+    "@sap/xssec": "^4",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "@sap/dev-cap-tools": "^1.31.0",
+    "cds-plugin-ui5": "^0.13.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "undeploy": "cf undeploy RB-CPH-GLACCOUNT --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "build:cf": "ui5 build --clean-dest",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "watch-rb4h_cph": "cds watch --open glac.rb4hcph/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-rb4h.cph": "cds watch --open glacc.rb4h.cph/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-glacc": "cds watch --open rb4h.cph.glacc/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-glaccount": "cds watch --open rb4h.cph.glaccount/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "[development]": {
+        "auth": "mocked"
+      },
+      "connectivity": true,
+      "destinations": true,
+      "html5-repo": true,
+      "RB4HCPH_SD_PR_GL_ACT": {
+        "kind": "odata",
+        "model": "srv/external/RB4HCPH_SD_PR_GL_ACT",
+        "[development]": {
+          "credentials": {
+            "destination": "DHL_011",
+            "path": "/sap/opu/odata4/rb4h/cph_pr_gl_act_api/srvd_a2x/rb4h/cph_sd_pr_gl_act/0001/"
+          }
+        },
+        "[production]": {
+          "credentials": {
+            "destination": "DHL_011_Basic",
+            "path": "/sap/opu/odata4/rb4h/cph_pr_gl_act_api/srvd_a2x/rb4h/cph_sd_pr_gl_act/0001/"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/glaccount"
+  ]
+}
