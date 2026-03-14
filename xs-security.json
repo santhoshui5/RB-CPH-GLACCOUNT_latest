@@ -1,0 +1,15 @@
+{
+  "xsappname": "rb-cph-glaccount",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  
+  "scopes": [
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [],
+  "authorities-inheritance": false
+}
