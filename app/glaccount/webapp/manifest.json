@@ -2,7 +2,7 @@
   "_version": "1.82.0",
   "sap.cloud": {
     "service": "RB-CPH-GLACCOUNT",
-    "public" : true
+    "public": true
   },
   "sap.app": {
     "id": "rb4h.cph.glaccount",
@@ -91,11 +91,6 @@
           "pattern": ":?query:",
           "name": "GLAccountsList",
           "target": "GLAccountsList"
-        },
-        {
-          "pattern": "GLAccounts({key}):?query:",
-          "name": "GLAccountsObjectPage",
-          "target": "GLAccountsObjectPage"
         }
       ],
       "targets": {
@@ -107,13 +102,7 @@
             "settings": {
               "contextPath": "/GLAccounts",
               "variantManagement": "Page",
-              "navigation": {
-                "GLAccounts": {
-                  "detail": {
-                    "route": "GLAccountsObjectPage"
-                  }
-                }
-              },
+              "navigation": {},
               "controlConfiguration": {
                 "@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
@@ -121,17 +110,6 @@
                   }
                 }
               }
-            }
-          }
-        },
-        "GLAccountsObjectPage": {
-          "type": "Component",
-          "id": "GLAccountsObjectPage",
-          "name": "sap.fe.templates.ObjectPage",
-          "options": {
-            "settings": {
-              "editableHeaderContent": false,
-              "contextPath": "/GLAccounts"
             }
           }
         }

@@ -103,7 +103,7 @@ service RB4HCPH_SD_PR_GL_ACT {
     matgrp : String(9) not null;
     @Measures.ISOCurrency : currency
     @Common.Label : 'Net Price'
-    net_price : Decimal(precision: 11) not null;
+    net_price : Decimal(11, 2) not null;  //Due to backend change
     @Common.IsCurrency : true
     @Common.IsUpperCase : true
     @Common.Label : 'Currency'

@@ -66,7 +66,7 @@
                 <Property Name="ACC_CAT" Type="Edm.String" Nullable="false" MaxLength="5"/>
                 <Property Name="ACC_OBJECT" Type="Edm.String" Nullable="false" MaxLength="24"/>
                 <Property Name="matgrp" Type="Edm.String" Nullable="false" MaxLength="9"/>
-                <Property Name="net_price" Type="Edm.Decimal" Nullable="false" Precision="11" Scale="variable"/>
+                <Property Name="net_price" Type="Edm.Decimal" Nullable="false" Precision="11" Scale="2"/> //Due to backend change
                 <Property Name="currency" Type="Edm.String" Nullable="false" MaxLength="3"/>
                 <Property Name="activation_sign" Type="Edm.String" Nullable="false" MaxLength="1"/>
                 <Property Name="usage_ind" Type="Edm.String" Nullable="false" MaxLength="3"/>
@@ -126,7 +126,6 @@
             </Annotations>
             <Annotations Target="SAP__self.GL_AccType/net_price">
                 <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
-                <Annotation Term="SAP__common.Label" String="Net Price"/>
             </Annotations>
             <Annotations Target="SAP__self.GL_AccType/currency">
                 <Annotation Term="SAP__common.IsCurrency"/>

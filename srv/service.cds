@@ -3,6 +3,65 @@ using {RB4HCPH_SD_PR_GL_ACT} from './external/RB4HCPH_SD_PR_GL_ACT.cds';
 @path: '/service/rb4h_cph_glaccountService'
 service rb4h_cph_glaccountService {
     // entity GLAccounts_Internal as projection on RB4HCPH_SD_PR_GL_ACT.GL_Acc;
+    @Capabilities.FilterRestrictions.FilterExpressionRestrictions: [
+        {
+            Property          : Country,
+            AllowedExpressions: 'SingleValue',
+        },
+        {
+            Property          : CompanyCode,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : GL_Acc,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : Position,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : Accounting_line,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : Acc_Assignment_Cat,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : CO_Object,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : MaterialGroup,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : NetPrice,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : Currency,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : Activation,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : UsageIndicator,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : Activity,
+            AllowedExpressions: 'SingleValue'
+        },
+        {
+            Property          : CompanyCode,
+            AllowedExpressions: 'SingleValue'
+        }
+
+    ]
     entity GLAccounts as
         projection on RB4HCPH_SD_PR_GL_ACT.GL_Acc
         // projection on GLAccounts_Internal

@@ -146,6 +146,10 @@ annotate service.GLAccounts with @(
             Value: GL_ShortText,
         },
     ],
+    // Capabilities.FilterRestrictions: [{
+    //     Property          : CompanyCode,
+    //     AllowedExpressions: 'SingleValue'
+    // }],
     UI.SelectionFields           : [
         Logical_System,
         Country,
@@ -167,10 +171,23 @@ annotate service.GLAccounts with @(
 annotate service.GLAccounts with @UI.HeaderInfo: {
     TypeName      : 'GL Account',
     TypeNamePlural: 'GL Accounts',
-    Title : {
-        Value : GL_Acc
-    },
-    Description : {
-        Value : GL_ShortText
-    }
+    Title         : {Value: GL_Acc},
+    Description   : {Value: GL_ShortText}
+};
+
+annotate service.GLAccounts {
+    Logical_System     @Common.ValueList: false;
+    Country            @Common.ValueList: false;
+    GL_Acc             @Common.ValueList: false;
+    Position           @Common.ValueList: false;
+    Accounting_line    @Common.ValueList: false;
+    Acc_Assignment_Cat @Common.ValueList: false;
+    CO_Object          @Common.ValueList: false;
+    MaterialGroup      @Common.ValueList: false;
+    NetPrice           @Common.ValueList: false;
+    Currency           @Common.ValueList: false;
+    Activation         @Common.ValueList: false;
+    UsageIndicator     @Common.ValueList: false;
+    Activity           @Common.ValueList: false;
+    CompanyCode        @Common.ValueList: false;
 };
