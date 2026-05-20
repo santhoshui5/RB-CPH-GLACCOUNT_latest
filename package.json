@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A simple CAP project.",
   "dependencies": {
-    "@sap/cds": "^9",
+    "@sap/cds": "9.9.1",
     "express": "^4",
     "@sap/xssec": "^4",
     "@sap-cloud-sdk/connectivity": "^4",
@@ -11,12 +11,11 @@
     "@sap-cloud-sdk/resilience": "^4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^2",
-    "@sap/cds-dk": "^9",
+    "@sap/cds-dk": "9.9.0",
     "@sap/dev-cap-tools": "^1.31.0",
     "cds-plugin-ui5": "^0.13.0",
-    "rimraf": "^5.0.5",
-    "mbt": "^1.2.29"
+    "mbt": "  1.2.49",
+    "rimraf": "^5.0.5"
   },
   "scripts": {
     "start": "cds-serve",
@@ -27,7 +26,9 @@
     "watch-rb4h_cph": "cds watch --open glac.rb4hcph/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-rb4h.cph": "cds watch --open glacc.rb4h.cph/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-glacc": "cds watch --open rb4h.cph.glacc/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-glaccount": "cds watch --open rb4h.cph.glaccount/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-glaccount": "cds watch --open rb4h.cph.glaccount/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-glaccounts": "cds watch --open rb4hcph.glaccounts/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-cphglaccount": "cds watch --open cphglaccount/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "cds": {
@@ -58,6 +59,24 @@
         },
         "csrf": true,
         "csrfInBatch": true
+      },
+      "RB4HCPH_SD_GL_MAP_SYS": {
+        "kind": "odata",
+        "model": "srv/external/RB4HCPH_SD_GL_MAP_SYS",
+        "[development]": {
+          "credentials": {
+            "destination": "DHL_011",
+            "path": "/sap/opu/odata4/rb4h/cph_pr_gl_map_sys/srvd_a2x/rb4h/cph_sd_gl_map_sys/0001/"
+          }
+        },
+        "[production]": {
+          "credentials": {
+            "destination": "DHL_011_Basic",
+            "path": "/sap/opu/odata4/rb4h/cph_pr_gl_map_sys/srvd_a2x/rb4h/cph_sd_gl_map_sys/0001/"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
       }
     }
   },
@@ -65,6 +84,9 @@
     "app/*"
   ],
   "sapux": [
-    "app/glaccount"
+    "app/glaccount",
+    "app/glaccounts",
+    "app/glaccounts",
+    "app/cphglaccount"
   ]
 }

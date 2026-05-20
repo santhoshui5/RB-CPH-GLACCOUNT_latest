@@ -2,157 +2,137 @@ _schema-version: 3.3.0
 ID: RB-CPH-GLACCOUNT
 description: A simple CAP project.
 version: 1.0.0
-
 modules:
-  - name: RB-CPH-GLACCOUNT-srv
-    type: nodejs
-    path: gen/srv
-    requires:
-      - name: RB-CPH-GLACCOUNT-auth
-      - name: RB-CPH-GLACCOUNT-connectivity
-      - name: RB-CPH-GLACCOUNT-destination
-    provides:
-      - name: srv-api
-        properties:
-          srv-url: ${default-url}
-    parameters:
-      buildpack: nodejs_buildpack
-      instances: 1
-    build-parameters:
-      builder: npm-ci
-
-  - name: RB-CPH-GLACCOUNT
-    type: approuter.nodejs
-    path: app/router
-    requires:
-      - name: srv-api
-        group: destinations
-        properties:
-          forwardAuthToken: true
-          name: srv-api
-          url: ~{srv-url}
-      - name: RB-CPH-GLACCOUNT-auth
-      - name: RB-CPH-GLACCOUNT-destination
-      - name: RB-CPH-GLACCOUNT-html5-runtime
-        # group: destinations
-        # properties:
-        #   name: html5-apps-repo-rt
-        #   service: html5-apps-repo-rt
-    provides:
-      - name: app-api
-        properties:
-          app-protocol: ${protocol}
-          app-uri: ${default-uri}
-    parameters:
-      disk-quota: 256M
-      keep-existing-routes: true
-      memory: 256M
-
-  - name: RB-CPH-GLACCOUNT-app-deployer
-    type: com.sap.application.content
-    path: .
-    requires:
-      - name: RB-CPH-GLACCOUNT-auth
-      - name: srv-api
-      - name: RB-CPH-GLACCOUNT-html5-repo-host
-        parameters:
-          config:
-            HTML5Runtime_enabled: true
-          content-target: true
-    build-parameters:
-      build-result: resources
-      requires:
-        - artifacts:
-            - rb4hcphglaccount.zip
-          name: rb4hcphglaccount
-          target-path: resources/
-          parameters:
-            config:
-              public: true
-
-  - name: rb4hcphglaccount
-    type: html5
-    path: app/glaccount
-    build-parameters:
-      build-result: dist
-      builder: custom
-      commands:
-        - npm install
-        - npm run build:cf
-      supported-platforms: []
-    parameters:
-      app-name: rb4hcphglaccount
-
-resources:
+- name: RB-CPH-GLACCOUNT-srv
+  type: nodejs
+  path: gen/srv
+  requires:
   - name: RB-CPH-GLACCOUNT-auth
-    type: org.cloudfoundry.managed-service
-    parameters:
-      config:
-        oauth2-configuration:
-          credential-types:
-            - binding-secret
-            - x509
-          redirect-uris:
-            - https://*~{app-api/app-uri}/**
-        tenant-mode: dedicated
-        xsappname: RB-CPH-GLACCOUNT-${org}-${space}
-      path: ./xs-security.json
-      service: xsuaa
-      service-plan: application
-    requires:
-      - name: app-api
-
   - name: RB-CPH-GLACCOUNT-connectivity
-    type: org.cloudfoundry.managed-service
-    parameters:
-      service: connectivity
-      service-plan: lite
-
   - name: RB-CPH-GLACCOUNT-destination
-    type: org.cloudfoundry.managed-service
-    parameters:
-      config:
-        HTML5Runtime_enabled: true
-        init_data:
-          instance:
-            destinations:
-              - Authentication: NoAuthentication
-                Name: ui5
-                ProxyType: Internet
-                Type: HTTP
-                URL: https://ui5.sap.com
-              - Authentication: NoAuthentication
-                HTML5.DynamicDestination: true
-                HTML5.ForwardAuthToken: true
-                Name: srv-api
-                ProxyType: Internet
-                Type: HTTP
-                URL: ~{srv-api/srv-url}
-            existing_destinations_policy: update
-      service: destination
-      service-plan: lite
-    requires:
-      - name: srv-api
-
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+- name: RB-CPH-GLACCOUNT-app-deployer
+  type: com.sap.application.content
+  path: gen
+  requires:
+  # - name: RB-CPH-GLACCOUNT-auth
+  - name: srv-api
   - name: RB-CPH-GLACCOUNT-html5-repo-host
-    type: org.cloudfoundry.managed-service
     parameters:
-      service: html5-apps-repo
-      # service-name: RB-CPH-GLACCOUNT-html5-repo-host
-      service-plan: app-host
-
-  - name: RB-CPH-GLACCOUNT-html5-runtime
-    type: org.cloudfoundry.managed-service
+      # config:
+      #   HTML5Runtime_enabled: true
+      content-target: true
+  build-parameters:
+    build-result: app/
+    requires:
+    - artifacts:
+      - cphglaccount.zip
+      name: cphglaccount
+      target-path: app/
+- name: cphglaccount
+  type: html5
+  path: app/cphglaccount
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: RB-CPH-GLACCOUNT-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: RB-CPH-GLACCOUNT-destination
     parameters:
-      service: html5-apps-repo
-      service-plan: app-runtime
-
+      content-target: true
+  - name: RB-CPH-GLACCOUNT-html5-repo-host
+    parameters:
+      service-key:
+        name: RB-CPH-GLACCOUNT-html5-repo-host-key
+  - name: RB-CPH-GLACCOUNT-auth
+    parameters:
+      service-key:
+        name: RB-CPH-GLACCOUNT-auth-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: cphglaccount_RB_CPH_GLACCOUNT_html5_repo_host
+          ServiceKeyName: RB-CPH-GLACCOUNT-html5-repo-host-key
+          ServiceInstanceName: RB-CPH-GLACCOUNT-html5-repo-host 
+          sap.cloud.service: cphglaccount
+        - Authentication: OAuth2UserTokenExchange
+          Name: cphglaccount_RB_CPH_GLACCOUNT_auth
+          ServiceInstanceName: RB-CPH-GLACCOUNT-auth
+          ServiceKeyName: RB-CPH-GLACCOUNT-auth-key
+          sap.cloud.service: cphglaccount
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+resources:
+- name: RB-CPH-GLACCOUNT-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      oauth2-configuration:
+        credential-types:
+        - binding-secret
+        - x509
+      tenant-mode: dedicated
+      xsappname: RB-CPH-GLACCOUNT-${org}-${space}
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: RB-CPH-GLACCOUNT-connectivity
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: connectivity
+    service-plan: lite
+- name: RB-CPH-GLACCOUNT-destination
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          - Authentication: NoAuthentication 
+            HTML5.DynamicDestination: true
+            HTML5.ForwardAuthToken: true
+            Name: srv-api
+            ProxyType: Internet
+            Type: HTTP
+            URL: ~{srv-api/srv-url}
+          existing_destinations_policy: update
+    service: destination
+    service-plan: lite
+  requires:
+  - name: srv-api
+- name: RB-CPH-GLACCOUNT-html5-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-host
+    service-name: RB-CPH-GLACCOUNT-html5-repo-host
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
 build-parameters:
   before-all:
-    - builder: custom
-      commands:
-        - npm ci
-        - npx cds build --production
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production

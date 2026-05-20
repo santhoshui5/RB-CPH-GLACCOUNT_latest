@@ -1,3 +1,4 @@
+using {RB4HCPH_SD_GL_MAP_SYS} from './external/RB4HCPH_SD_GL_MAP_SYS.cds';
 using {RB4HCPH_SD_PR_GL_ACT} from './external/RB4HCPH_SD_PR_GL_ACT.cds';
 
 @path: '/service/rb4h_cph_glaccountService'
@@ -62,7 +63,7 @@ service rb4h_cph_glaccountService {
         }
 
     ]
-    entity GLAccounts as
+    entity GLAccounts       as
         projection on RB4HCPH_SD_PR_GL_ACT.GL_Acc
         // projection on GLAccounts_Internal
         {
@@ -85,6 +86,18 @@ service rb4h_cph_glaccountService {
                 GLACCTXTL                  as GL_LongText,
                 TEXT_CATEGORY              as SelectionTextBonaparte,
                 SEL_TEXT_NO                as SelectionTextNoBonaparte
+        };
+    // action getAIResponse(query: String) returns String;
+
+    @readonly
+    @cds.persistence.skip                      : true
+    @Capabilities.SearchRestrictions.Searchable: false
+    @Capabilities.FilterRestrictions.Filterable: true
+    entity ConnectedSystems as
+        projection on RB4HCPH_SD_GL_MAP_SYS.ConnectedSystems {
+            key LogicalSystem as LogicalSystem,
+                ErpType       as ErpType,
+                Active        as Active
         };
 }
 

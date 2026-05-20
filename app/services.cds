@@ -1,3 +1,2 @@
 
-
-using from './glaccount/annotations';
+using from './cphglaccount/annotations';
